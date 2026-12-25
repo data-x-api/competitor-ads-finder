@@ -1,0 +1,79 @@
+# The PyPI package: the same file as in this folder, with a command of its own.
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "competitor-ads-finder"
+version = "1.0.0"
+description = "Find a competitor's ads: one website or brand, four ad libraries (Facebook/Meta, Google, TikTok, LinkedIn) in one CSV. No login, about $0.02 for 40 ads from each. 竞品广告查询：一个官网同时查四个广告库，导出 CSV，不用登录。"
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DataXAPI (Aurevant LLC)", email = "support@dataxapi.com" }]
+keywords = ["competitor ads", "find competitor ads", "facebook ad library", "meta ad library", "google ads transparency", "tiktok ad library", "linkedin ad library", "ad library scraper", "ad spy", "竞品广告", "竞品广告查询", "广告库", "dataxapi"]
+requires-python = ">=3.9"
+# Standard library only.
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+competitor-ads-finder = "competitor_ads_finder:main"
+
+[project.urls]
+Homepage = "https://dataxapi.com/tools/competitor-ads/?ref=pypi-competitor-ads-finder"
+Documentation = "https://dataxapi.com/categories/ads/?ref=pypi-competitor-ads-finder"
+Source = "https://github.com/data-x-api/competitor-ads-finder"
+Issues = "https://github.com/data-x-api/competitor-ads-finder/issues"
+Pricing = "https://dataxapi.com/pricing/?ref=pypi-competitor-ads-finder"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["LICENSE", "README.md", "competitor_ads.py"]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"competitor_ads.py" = "competitor_ads_finder/__init__.py"
+
+# The page on PyPI is the README with the installed command in place of the file, and links that work from there.
+# Prices outside code go into code: PyPI sets what stands between two dollar signs as a formula.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(#([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/competitor-ads-finder#\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/competitor-ads-finder/blob/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\b(ref|button)=gh-competitor-ads-finder'
+replacement = '\1=pypi-competitor-ads-finder'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'git clone https://github\.com/data\-x\-api/competitor\-ads\-finder && cd competitor-ads-finder'
+replacement = 'pipx install competitor-ads-finder'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(python3 |(?<=`))competitor_ads\.py'
+replacement = 'competitor-ads-finder'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'cp \.env\.example \.env'
+replacement = 'echo "DATAXAPI_API_KEY=dx_..." >> .env'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?ms)(\$\d(?:[\d.,]*\d)?)(?=[^`\n]*(?:`[^`\n]*`[^`\n]*)*$)(?=(?:(?!```).)*(?:```(?:(?!```).)*```(?:(?!```).)*)*\Z)'
+replacement = '`\1`'
