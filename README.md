@@ -44,7 +44,7 @@ cp .env.example .env     # your key: https://dataxapi.com/signin/?button=gh-comp
 python3 competitor_ads.py hubspot.com --en
 ```
 
-No code to download with [uv](https://docs.astral.sh/uv/): `uvx competitor-ads-finder hubspot.com --en`, or `pipx install competitor-ads-finder`. The options are the same; `.env` and the results are in the current folder.
+No code to download with [uv](https://docs.astral.sh/uv/): `uvx --from https://github.com/data-x-api/competitor-ads-finder/archive/refs/heads/main.tar.gz competitor-ads-finder hubspot.com --en`, or `pipx install https://github.com/data-x-api/competitor-ads-finder/archive/refs/heads/main.tar.gz`. The options are the same; `.env` and the results are in the current folder.
 
 Every run first prints the most it can cost and starts once you type `y`. In a script or an agent, add `--yes`.
 
@@ -124,7 +124,7 @@ cp .env.example .env     # 填 Key：https://dataxapi.com/zh/signin/?button=gh-c
 python3 competitor_ads.py hubspot.com
 ```
 
-不想下载代码，装了 uv 的直接 `uvx competitor-ads-finder hubspot.com`，也可以 `pipx install competitor-ads-finder`。
+不想下载代码，装了 uv 的直接 `uvx --from https://github.com/data-x-api/competitor-ads-finder/archive/refs/heads/main.tar.gz competitor-ads-finder hubspot.com`，也可以 `pipx install https://github.com/data-x-api/competitor-ads-finder/archive/refs/heads/main.tar.gz`。
 
 - **先报价**：每次写明最多花多少，输入 `y` 才开始；交给 AI 或定时任务的，看过报价加 `--yes`。扣到报价就停。
 - **不猜是谁的**：Meta 取名字完全一样、点赞最多的主页；Google 给了官网就取所有投向它的广告。名字对不上的广告主不进表，单独列出来，确实是它的再用 `--include` 或 `--also` 加上。
